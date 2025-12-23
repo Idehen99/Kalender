@@ -1,0 +1,351 @@
+<ion-header>
+  <ion-toolbar class="header-padding">
+    <ion-title>Termin {{ existingAppointment ? 'bearbeiten' : 'erstellen' }}</ion-title>
+  </ion-toolbar>
+  <hr class="ion-no-margin ion-no-padding">
+  <ion-toolbar class="btn-padding">
+    <ion-buttons slot="start">
+      <ion-button id="present-alert">Abbrechen</ion-button>
+    </ion-buttons>
+    <ion-buttons slot="end">
+      <ion-button id="termin-erstellen-btn" (click)="saveTermin()" color="undefined">
+        {{ existingAppointment ? 'Speichern' : 'Termin erstellen' }}
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-alert
+  trigger="present-alert"
+  header="Änderungen verwerfen?"
+  [buttons]="alertButtons"
+></ion-alert>
+
+<ion-content>
+  <ion-list>
+    <!-- Titel -->
+    <ion-item>
+      <ion-grid>
+        <ion-row>
+          <ion-col size="auto">
+            <h2>
+              <ion-input #titleInput
+                         class="input"
+                         [(ngModel)]="eventTitle"
+                         name="eventTitle" required
+                         [clearOnEdit]="true"
+                         placeholder="Titel"
+                         (ionBlur)="onInputBlurCapitalize('eventTitle')"
+              >
+              </ion-input>
+            </h2>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-item>
+
+    <ion-item *ngIf="isTitleInvalid">
+      <ion-text color="danger"
+                (click)="titleInput.setFocus()">
+        <p><ion-icon name="warning-outline"></ion-icon>Titel muss ausgefüllt sein</p>
+      </ion-text>
+    </ion-item>
+
+    <br>
+
+    <!-- Beginn -->
+    <ion-item class="ion-margin-horizontal">
+      <ion-grid>
+        <ion-row class="ion-align-items-center ion-justify-content-between">
+          <ion-col size="3">
+            <ion-label>Beginn</ion-label>
+          </ion-col>
+          <ion-col size="auto" >
+            <ion-grid class="ion-no-padding ion-no-margin">
+              <ion-row >
+                <ion-col size="auto">
+                  <ion-datetime-button datetime="eventStartDateModal" color="dark"></ion-datetime-button>
+                  <ion-modal [keepContentsMounted]="true">
+                    <ng-template>
+                      <ion-datetime color="danger"
+                                    id="eventStartDateModal"
+                                    [(ngModel)]="eventStartDate"
+                                    name="eventStartDate"
+                                    display-format="DD.MM.YYYY"
+                                    presentation="date"
+                                    [max]="maxDate"
+                                    (ionChange)="validateTime()"
+                      >
+                      </ion-datetime>
+                    </ng-template>
+                  </ion-modal>
+                </ion-col>
+                <ion-col size="auto" [class.invisible]="eventAllDay">
+                  <ion-datetime-button datetime="eventStartTimeModal" color="dark"></ion-datetime-button>
+                  <ion-modal [keepContentsMounted]="true" class="custom-datetime-modal">
+                    <ng-template>
+                      <ion-datetime color="danger"
+                                    id="eventStartTimeModal"
+                                    [(ngModel)]="eventStartTime"
+                                    name="eventStartTime"
+                                    display-format="HH:mm"
+                                    presentation="time"
+                                    (ionChange)="validateTime()"
+                      >
+                      </ion-datetime>
+                    </ng-template>
+                  </ion-modal>
+                </ion-col>
+              </ion-row>
+            </ion-grid>
+
+          </ion-col>
+
+        </ion-row>
+      </ion-grid>
+    </ion-item>
+
+    <!-- Ende -->
+
+    <ion-item [class.invalid]="invalidTime" class="ion-margin-horizontal">
+      <ion-grid>
+        <ion-row class="ion-align-items-center ion-justify-content-between">
+          <ion-col size="3">
+            <ion-label>Ende</ion-label>
+          </ion-col>
+          <ion-col size="auto">
+            <ion-grid class="ion-no-padding ion-no-margin">
+              <ion-row>
+                <ion-col>
+                  <ion-datetime-button datetime="eventEndDateModal" color="dark"></ion-datetime-button>
+                  <ion-modal [keepContentsMounted]="true">
+                    <ng-template>
+                      <ion-datetime color="danger"
+                                    id="eventEndDateModal"
+                                    [(ngModel)]="eventEndDate"
+                                    name="eventEndDate"
+                                    display-format="DD.MM.YYYY"
+                                    presentation="date"
+                                    [min]="eventStartDate" [max]="maxDate"
+                                    (ionChange)="validateTime()"
+                      >
+                      </ion-datetime>
+                    </ng-template>
+                  </ion-modal>
+                </ion-col >
+                <ion-col size="auto" [class.invisible]="eventAllDay">
+                  <ion-datetime-button datetime="eventEndTimeModal" color="dark"></ion-datetime-button>
+                  <ion-modal [keepContentsMounted]="true">
+                    <ng-template>
+                      <ion-datetime color="danger"
+                                    id="eventEndTimeModal"
+                                    [(ngModel)]="eventEndTime"
+                                    name="eventEndTime"
+                                    display-format="HH:mm"
+                                    presentation="time"
+                                    (ionChange)="validateTime()"
+                      >
+                      </ion-datetime>
+                    </ng-template>
+                  </ion-modal>
+                </ion-col>
+              </ion-row>
+            </ion-grid>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-item>
+    <ion-text color="danger" *ngIf="invalidTime">
+      <p class="ion-padding-start"><ion-icon name="warning-outline"></ion-icon>Endzeitpunkt darf nicht vor dem Startzeitpunkt liegen.</p>
+    </ion-text>
+    <br>
+    <ion-item>
+      <ion-grid>
+        <ion-row class="ion-align-items-center ion-justify-content-between">
+          <ion-col size="auto">
+            <ion-label><ion-icon color="dark" name="time-outline"></ion-icon>Ganztägig</ion-label>
+          </ion-col>
+          <ion-col size="auto">
+            <ion-toggle color="light" [(ngModel)]="eventAllDay" name="eventAllDay" (ionChange)="validateTime()"></ion-toggle>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-item>
+
+    <!--- Hinweis--->
+    <ion-item>
+      <ion-grid>
+        <ion-row class="ion-align-items-center ion-justify-content-between">
+          <ion-col size="auto">
+            <ion-label><ion-icon color="dark" name="notifications-outline"></ion-icon>Hinweis</ion-label>
+          </ion-col>
+          <ion-col size="auto">
+            <ion-select
+              color="light"
+              aria-label="Erinnerung"
+              interface="action-sheet"
+              [(ngModel)]="eventReminder"
+              name="eventReminder"
+              [placeholder]="existingAppointment ? convertTimeToMinutes(existingAppointment.reminder) : '0'">
+              >
+              <ion-select-option [value]="0">Kein Hinweis</ion-select-option>
+              <ion-select-option [value]="5">5 Minuten vorher</ion-select-option>
+              <ion-select-option [value]="10">10 Minuten vorher</ion-select-option>
+              <ion-select-option [value]="15">15 Minuten vorher</ion-select-option>
+              <ion-select-option [value]="30">30 Minuten vorher</ion-select-option>
+              <ion-select-option [value]="60">1 Stunde vorher</ion-select-option>
+              <ion-select-option [value]="120">2 Stunden vorher</ion-select-option>
+              <ion-select-option [value]="1440">1 Tag vorher</ion-select-option>
+              <ion-select-option [value]="2880">2 Tage vorher</ion-select-option>
+              <ion-select-option [value]="10080">1 Woche vorher</ion-select-option>
+            </ion-select>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-item>
+
+    <!--Wiederholen-->
+
+    <ion-item class="hidden" [hidden]="true">
+      <ion-grid>
+        <ion-row class="ion-align-items-center ion-justify-content-between">
+          <ion-col size="auto">
+            <ion-label><ion-icon color="dark" name="sync-outline"></ion-icon>Wiederholen</ion-label>
+          </ion-col>
+          <ion-col size="auto">
+            <ion-select color="light"
+                        aria-label="Wiederholung"
+                        interface="action-sheet"
+                        [value]="'Nie'">
+              <ion-select-option [value]="">Nie</ion-select-option>
+              <ion-select-option [value]="">Täglich</ion-select-option>
+              <ion-select-option [value]="">Wöchentlich</ion-select-option>
+              <ion-select-option [value]="">Alle 2 Wochen</ion-select-option>
+              <ion-select-option [value]="">Monatlich</ion-select-option>
+              <ion-select-option [value]="">Jährlich</ion-select-option>
+            </ion-select>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-item>
+
+    <!-- Kalender -->
+
+    <ion-item>
+      <ion-grid>
+        <ion-row class="ion-align-items-center ion-justify-content-between">
+          <ion-col size="auto">
+            <ion-label> <ion-icon color="dark" name="calendar-outline"></ion-icon>Kalender</ion-label>
+          </ion-col>
+          <ion-col size="auto">
+            <ion-select
+              [(ngModel)]="eventCalendarId"
+              (ionChange)="onCalendarChange($event)"
+              placeholder="Keinen Kalender wählen"
+              interface="action-sheet"
+            >
+              <ion-select-option [value]="null">Kein Kalender</ion-select-option>
+              <ion-select-option *ngFor="let cal of availableCalendars" [value]="cal.id">
+                <div
+                  class="calendar-color"
+                  slot="start"
+                  [style.background]="cal.color"
+                ></div>
+                {{ cal.name }}
+              </ion-select-option>
+              <div
+                class="calendar-color ion-no-padding ion-no-margin"
+                slot="end"
+                [style.background]="eventColour"
+                *ngIf="eventColour"
+              ></div>
+            </ion-select>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-item>
+
+    <ion-item *ngIf="eventCalendarId === ''">
+      <ion-text color="danger">
+        <p><ion-icon name="warning-outline"></ion-icon>Kalender muss ausgewählt werden</p>
+      </ion-text>
+    </ion-item>
+
+    <!--Ort-->
+
+    <ion-item>
+      <ion-grid>
+        <ion-row class="ion-align-items-center ion-justify-content-start">
+          <ion-col size="auto">
+            <ion-icon color="dark" name="location-outline" class="margin-right"></ion-icon>
+          </ion-col>
+          <ion-col size="auto">
+            <ion-input
+              class="input"
+              placeholder="Ort"
+              [(ngModel)]="eventLocation"
+              name="eventLocation"
+              (ionBlur)="onInputBlurCapitalize('eventTitle')"
+            >
+            </ion-input>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-item>
+
+    <!--Teilnehmer-->
+
+    <ion-item class="hidden" [hidden]="true">
+      <ion-grid>
+        <ion-row class="ion-align-items-center ion-justify-content-start">
+          <ion-col size="auto">
+            <ion-label><ion-icon color="dark" name="person-outline"></ion-icon>Teilnehmer</ion-label>
+          </ion-col>
+          <ion-col>
+            <ion-input [readonly]="true"></ion-input>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-item>
+
+
+    <!--Notizen-->
+    <ion-item>
+      <ion-grid>
+        <ion-row class="ion-align-items-start ion-justify-content-start">
+          <ion-col size="auto">
+            <br>
+            <ion-icon class="margin-right" color="dark" name="reader-outline"></ion-icon>
+          </ion-col>
+          <ion-col>
+            <ion-textarea
+              class="input"
+              color="light"
+              [(ngModel)]="eventDescription"
+              name="eventDescription"
+              label="Notizen"
+              labelPlacement="floating"
+              [counter]="true"
+              maxlength="200"
+              [counterFormatter]="customCounterFormatter"
+              (ionBlur)="onInputBlurCapitalize('eventTitle')"
+            ></ion-textarea>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+
+    </ion-item>
+
+    <!-- Löschen btn -->
+    <ion-button *ngIf="existingAppointment" expand="block" color="danger" id="löschen-alert">
+      Termin löschen
+    </ion-button>
+
+    <ion-alert *ngIf="existingAppointment"
+      trigger="löschen-alert"
+      header="Termin löschen?"
+      [buttons]="deleteButtons"
+    ></ion-alert>
+
+  </ion-list>
+</ion-content>

@@ -1,0 +1,78 @@
+#today-btn {
+  --color: #FF3E13;
+}
+
+.color-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-right: 0.4rem;
+}
+
+.schedule-title-col {
+  /* Allow the title to take available space and wrap */
+  flex-grow: 1; /* Allows it to grow and fill space */
+  min-width: 0; /* Important for flex items to shrink */
+  word-break: break-word; /* Ensures long words break */
+  white-space: normal; /* Ensures text wraps */
+}
+
+.schedule-title {
+  font-size: medium;
+  display: block; /* Ensures the span behaves like a block for wrapping */
+}
+
+.schedule-time {
+  font-size: small;
+  color: #757575;
+  text-align: end; /* Align time to the right */
+  display: block; /* Ensures it takes up its own line if needed */
+}
+
+.schedule-date {
+  font-size: small;
+  color: #4B4B4B;
+  text-align: end; /* Align date to the right */
+  display: block; /* Ensures it takes up its own line if needed */
+}
+
+.today-date {
+  color: #FF3E13; /* passt sich an dein Theme an */
+}
+
+.right-aligned-info {
+  /* This column should not grow and stay to the right */
+  flex-shrink: 0; /* Prevents it from shrinking too much */
+  text-align: end; /* Align content inside to the right */
+  margin-left: auto; /* Pushes this column to the far right */
+}
+
+// Navbar Component
+
+ion-toolbar.custom-toolbar {
+  --background: #ebebeb;
+  --color: #4B4B4B;
+  --padding-top: 4px;
+  --padding-bottom: 4px;
+  --padding-start: 8px;
+  --padding-end: 8px;
+}
+
+#calendar-icon {
+  font-size: medium;
+}
+
+.right-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+#add-btn {
+  --background-color: #FF3E13;
+  background-color: #FF3E13;
+  border-radius: 50%;
+  color: white;
+}

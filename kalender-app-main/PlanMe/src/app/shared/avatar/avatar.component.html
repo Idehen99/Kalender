@@ -1,0 +1,7 @@
+<div class="avatar_wrapper" (click)="onClick()">
+  <img *ngIf="_avatarUrl; else noAvatar" [src]="_avatarUrl" alt="" />
+  <ng-template #noAvatar>
+    <ion-icon name="person" class="no-avatar"></ion-icon>
+  </ng-template>
+<!--  <ion-icon *ngIf="clickable" class="edit-icon" name="pencil" size="small"></ion-icon>-->
+</div>

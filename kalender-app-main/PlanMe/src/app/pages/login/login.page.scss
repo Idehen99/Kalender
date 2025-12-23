@@ -1,0 +1,163 @@
+ion-content {
+  --background: #ffffff;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+  margin-bottom: 12px;
+
+  img {
+    height: 50px;
+    object-fit: contain;
+  }
+}
+
+.page-title {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 400;
+  margin-bottom: 32px;
+  color: #000000;
+}
+
+.input-label {
+  font-size: 14px;
+  font-weight: 400;
+  color: #000;
+  display: block;
+  margin: 0 auto 4px auto;
+  max-width: 80%;
+  text-align: left;
+}
+
+ion-item {
+  --background: #e0e0e0;
+  --padding-start: 0;
+  --inner-padding-end: 0;
+  --inner-padding-start: 0;
+  --min-height: 50px;
+  --border-radius: 30px;
+  border-radius: 30px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  max-width: 80%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+ion-input {
+  font-size: 14px;
+  color: #000000;
+}
+
+::ng-deep ion-input input {
+  background: transparent !important;
+  color: #000000 !important;
+  caret-color: #000000 !important;
+  font-size: 14px !important;
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+  box-shadow: none !important;
+  outline: none !important;
+  border: none !important;
+  cursor: text !important;
+}
+
+::ng-deep input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #e0e0e0 inset !important;
+  -webkit-text-fill-color: #000000 !important;
+  caret-color: #000000 !important;
+  border-radius: 30px;
+}
+
+ion-note {
+  display: block;
+  padding-left: 24px;
+  font-size: 0.8em;
+  color: #eb445a;
+  margin-top: 4px;
+  margin-bottom: 12px;
+  max-width: 80%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+
+
+ion-button,
+.register-button {
+  --border-radius: 30px;
+  --background: #594ef7;
+  --color: #ffffff;
+  height: 48px;
+  font-size: 16px;
+}
+
+
+.register-button {
+  padding: 0 32px;
+  margin: 20px auto 0 auto;
+  display: block;
+  width: 80%;
+  max-width: 300px;
+  font-weight: 400;
+  text-transform: none;
+}
+
+
+::ng-deep ion-button.register-button.button-disabled {
+  opacity: 1 !important;
+  --background: #594ef7 !important;
+  --color: #ffffff !important;
+  filter: none !important;
+}
+
+
+.register-link {
+  margin-top: 30vh;
+  text-align: center;
+  font-size: 0.9em;
+
+  span {
+    color: #000;
+  }
+
+  a {
+    color: #38bdf8;
+    cursor: pointer;
+    text-decoration: underline;
+    margin-left: 4px;
+  }
+}
+
+.success-toast {
+  --background: #4caf50;
+  --color: white;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+  border-radius: 12px;
+}
+
+// Responsive
+@media (max-width: 420px) {
+  .page-title {
+    font-size: 20px;
+  }
+
+  .register-button {
+    font-size: 14px;
+    height: 44px;
+  }
+
+  .input-label {
+    font-size: 13px;
+  }
+}

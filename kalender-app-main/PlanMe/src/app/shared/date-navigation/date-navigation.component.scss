@@ -1,0 +1,22 @@
+.date-nav-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 10px;
+  background-color: white;
+
+
+  ion-button {
+    font-size: 1.2rem;
+    color: #4B4B4B;
+    --padding-top: 5px;
+    --padding-bottom: 5px;
+  }
+
+  .date-text h1 {
+    margin: 0 10px;
+    font-size: 1.5rem;
+    color: #f44336;
+    line-height: 1;
+  }
+}

@@ -1,0 +1,87 @@
+.color-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-right: 0.4rem;
+}
+
+.schedule-title {
+  font-size: medium;
+  white-space: normal; /* Allows the text to wrap */
+  word-break: break-word; /* Breaks long words if necessary */
+}
+
+.schedule-time {
+  font-size: small;
+  color: #757575;
+}
+
+.schedule-date {
+  font-size: small;
+  color: #4B4B4B;
+  justify-content: end;
+}
+
+.today-date {
+  color: #FF3E13;
+}
+
+.wrap-date-row {
+  flex-wrap: wrap;
+}
+
+.schedule-date-col {
+  width: 100%;
+}
+
+/* Removed redundant schedule-date styles */
+/*
+.schedule-date {
+  display: inline-block;
+  word-break: break-word;
+  white-space: normal;
+}
+*/
+
+.filter-options {
+  display: none;
+}
+
+.filter-options.show-filters {
+  display: block;
+}
+
+/* Styles specifically for the datetime buttons */
+ion-item.ion-margin-horizontal {
+  --padding-start: 0;
+  --inner-padding-end: 0;
+}
+
+ion-datetime-button {
+  --background: transparent;
+  font-size: var(--ion-font-size-sm); /* Adjust as needed */
+}
+
+ion-modal {
+  background-color: rgba(0, 0, 0, 0.5);
+  --background: rgba(0, 0, 0, 0.5); /* Semi-transparent background for modal */
+}
+
+ion-datetime {
+  --background: white;
+  --color: black;
+}
+
+ion-col.title-col {
+  flex-grow: 1;
+  min-width: 0;
+}
+
+ion-col[size="auto"] {
+  flex-shrink: 0;
+}
+
+.ion-justify-content-end {
+  justify-content: flex-end;
+}

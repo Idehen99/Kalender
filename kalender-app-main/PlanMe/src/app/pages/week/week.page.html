@@ -1,0 +1,59 @@
+<ion-header>
+  <app-nav-bar [iconName]="'calendar-outline'"></app-nav-bar>
+  <app-date-navigation [unit]="'week'">
+    <h4 class="month-year" [class.today]="isCurrentWeekDisplayed()">{{ getMonthYear() }}</h4>
+  </app-date-navigation>
+</ion-header>
+
+<ion-content>
+  <div class="week-header">
+    <div class="weekdays">
+      <div class="weekday" *ngFor="let date of getWeekDates()" [class.today]="isToday(date)">
+        {{ getShortWeekdayName(date) }}
+      </div>
+    </div>
+    <div class="weekdates">
+      <div class="date" *ngFor="let date of getWeekDates()" [class.today]="isToday(date)">
+        {{ date.getDate() }}
+      </div>
+    </div>
+    <div class="week-grid-line"></div>
+  </div>
+
+
+  <div class="day-container">
+    <div class="time-grid">
+      <div *ngFor="let hour of hours" class="hour-row">
+        <div class="hour-label">{{ formatTime(hour) }}</div>
+      </div>
+    </div>
+
+    <div class="events-container week-view">
+      <div class="day-column" *ngFor="let date of getWeekDates()">
+        <div *ngFor="let cell of hours" class="grid-cell"></div>
+        <div
+          *ngFor="let ev of getEventsWithLayoutForDate(date)"
+          class="event-block"
+          [ngStyle]="{
+      top:    (ev.startHour + ev.startMinute/60)*60 + 'px',
+      height: ((ev.endHour + ev.endMinute/60) - (ev.startHour + ev.startMinute/60))*60 + 'px',
+      left:   (ev.layoutColumn/ev.layoutColumns)*100 + '%',
+      width:  (ev.layoutWidth*100) + '%',
+      backgroundColor: ev.color
+    }"
+          (click)="onEventClick(ev)"
+        >
+          <div class="event-content">
+            <div class="event-title">{{ ev.title }}</div>
+            <div class="event-location" *ngIf="ev.location">{{ ev.location }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>
+
+<app-add-button
+  [selectedDate]="selectedDate"
+  [loadAppointmentsCallback]="loadWeekAppointments"
+></app-add-button>

@@ -1,0 +1,109 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Account</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-grid>
+    <ion-row class="profile-row ion-padding-horizontal ion-margin-horizontal ion-align-items-center ion-justify-content-between">
+      <!-- Avatar -->
+      <ion-col class="avatar-col" size-xs="auto">
+        <div class="profile-header">
+          <app-avatar
+            [avatarUrl]="profile.avatar_url"
+            (upload)="updateProfile($event)"
+          ></app-avatar>
+          <ion-fab vertical="bottom" horizontal="end">
+            <ion-fab-button size="small" color="danger" (click)="openAvatarUpload()">
+              <ion-icon name="pencil"></ion-icon>
+            </ion-fab-button>
+          </ion-fab>
+        </div>
+      </ion-col>
+
+      <!-- Info rechts -->
+      <ion-col class="info-col ion-margin-start">
+        <div class="name-email-wrapper">
+          <div class="name-line">
+            <ion-label class="hallo-label" color="dark">
+              Hallo <span *ngIf="profile.full_name">{{ profile.full_name }}!</span>
+            </ion-label>
+          </div>
+          <div class="email-line">
+            <ion-label color="medium">
+              {{ email }}
+            </ion-label>
+          </div>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+
+  <ion-list class="ion-padding-horizontal">
+    <ion-label class="edit-label ion-padding ion-margin-bottom">
+      Profil bearbeiten
+    </ion-label>
+    <hr>
+    <form class="ion-margin-top">
+      <ion-item>
+        <ion-grid>
+          <ion-row class="ion-align-items-center ion-justify-content-between">
+            <ion-col size="auto">
+              <ion-label><ion-icon name="person-outline"></ion-icon>Name ändern</ion-label>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <ion-input type="text" name="username" placeholder="Name eingeben" [counter]="true" maxlength="25" [(ngModel)]="profile.full_name"></ion-input>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </ion-item>
+
+      <ion-item detail="true" (click)="openEmailChangeAlert()">
+        <ion-grid>
+          <ion-row class="ion-align-items-center ion-justify-content-between">
+            <ion-col size="auto">
+              <ion-label><ion-icon name="mail-outline"></ion-icon>E-Mail-Adresse ändern</ion-label>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col size="auto">
+              <ion-input type="email" name="email" [(ngModel)]="email" readonly="true"></ion-input>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </ion-item>
+
+      <ion-item detail="true" (click)="openPasswordChangeAlert()">
+        <ion-grid>
+          <ion-row>
+            <ion-col size="fauto">
+              <ion-label>
+                <ion-icon name="lock-closed-outline"></ion-icon>
+                Passwort ändern
+              </ion-label>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </ion-item>
+
+      <div id="aktualisierenBtn" class="ion-text-center ion-align-items-end">
+        <ion-button fill="outline" (click)="updateProfile()" color="dark">Profil aktualisieren</ion-button>
+      </div>
+    </form>
+  </ion-list>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <div class="ion-text-center ion-align-items-end">
+      <ion-button id="logoutBtn" fill="clear" (click)="signOut()" color="danger">Ausloggen</ion-button>
+    </div>
+  </ion-toolbar>
+</ion-footer>

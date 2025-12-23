@@ -1,0 +1,48 @@
+<ion-content class="ion-padding">
+
+  <div class="logo-container">
+    <img src="assets/PlanMe.svg" alt="PlanMe Logo" />
+  </div>
+
+
+  <h2 class="page-title">Login</h2>
+
+  <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+
+    <label class="input-label">Email</label>
+    <ion-item lines="none">
+      <ion-input #emailInput type="email" formControlName="email"></ion-input>
+    </ion-item>
+
+    <ion-note color="danger"
+              *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+      Bitte eine gültige E-Mail eingeben.
+    </ion-note>
+
+
+    <label class="input-label">Passwort</label>
+    <ion-item lines="none">
+      <ion-input type="password" formControlName="password"></ion-input>
+    </ion-item>
+
+    <ion-note color="danger"
+              *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+      Passwort ist erforderlich.
+    </ion-note>
+
+    <ion-note color="danger" *ngIf="loginError">
+      E-Mail oder Passwort ist falsch.
+    </ion-note>
+
+
+    <ion-button type="submit" class="register-button" [disabled]="loginForm.invalid">
+      Login
+    </ion-button>
+
+    <div class="register-link">
+      <span>Noch kein Account?</span>
+      <a (click)="onRegister()">Jetzt registrieren</a>
+    </div>
+
+  </form>
+</ion-content>

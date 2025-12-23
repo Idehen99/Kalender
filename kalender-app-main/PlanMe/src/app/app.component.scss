@@ -1,0 +1,300 @@
+/* Allgemein */
+body {
+  background-color: white;
+}
+
+.btn-1 {
+  margin-top: 2rem;
+}
+
+.btn-2 {
+  color: #FF3E13;
+}
+
+#erstellen-btn {
+  --background: #FF3E13;
+  background: #FF3E13;
+  border-radius: 0.3rem
+}
+
+#neuen-kalender-erstellen {
+  font-size: small;
+  padding-left: 0.5rem;
+  padding-right: 1rem;
+}
+
+#add-calendar-icon {
+  padding-left: 1rem;
+}
+
+.app-avatar-button {
+  width: 3.125rem;
+  height: 3.125rem;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #e0e0e0;
+  border: 0.0625rem solid #737373;
+  box-shadow: none;
+}
+
+ion-button {
+  --padding-start: 0;
+  --padding-end: 0;
+  padding: 0;
+  margin: 0;
+  min-width: unset;
+  height: auto;
+  --background: transparent;
+  box-shadow: none;
+  --box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+ion-button#profile-btn app-avatar {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+ion-button#profile-btn app-avatar .avatar_wrapper {
+  width: 100%;
+  height: 100%;
+  min-height: unset !important;
+  border: none !important;
+  margin: 0 !important;
+}
+
+ion-button#profile-btn app-avatar .avatar_wrapper img,
+ion-button#profile-btn app-avatar .avatar_wrapper ion-icon.no-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+ion-menu {
+  --background: white;
+}
+
+ion-menu ion-header {
+  background-color: lightgray;
+  padding-left: 1rem;
+  min-height: 5rem;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+}
+
+ion-menu ion-content,
+ion-menu ion-list,
+ion-menu ion-list-header,
+ion-menu ion-item {
+  --background: white;
+  background-color: white;
+  color: black;
+}
+
+ion-menu ion-list {
+  margin-bottom: 0;
+  padding-bottom: 1.25rem;
+}
+
+ion-menu ion-list-header {
+  padding-inline: 1rem;
+  border-top: 0.125rem solid #cbcbcb;
+  font-weight: normal;
+  margin-bottom: 1rem;
+}
+
+ion-menu ion-item {
+  --padding-start: 0.625rem;
+  --padding-end: 0.625rem;
+}
+
+ion-menu ion-item:hover {
+  cursor: pointer;
+  color: black;
+}
+
+ion-menu ion-item:hover ion-label,
+ion-menu ion-item:hover  {
+  cursor: pointer;
+  color: black;
+}
+
+ion-menu ion-item.selected {
+  --background: #FF3E13;
+  --color: white;
+  color: white;
+}
+
+ion-menu ion-item.selected ion-icon {
+  color: white;
+  background-color: transparent;
+}
+
+ion-menu ion-item ion-icon {
+  color: #616e7e;
+  display: block;
+}
+
+ion-menu span {
+  color: black;
+  display: inline-flex;
+  align-items: center;
+  font-size: 1rem;
+  line-height: 1.5;
+  padding-left: 0.3125rem;
+  vertical-align: middle;
+}
+
+ion-menu ion-footer {
+  color: black;
+  --background: white;
+  padding: 0.625rem;
+  align-content: center;
+}
+
+ion-menu ion-footer ion-button {
+  color: #36383b;
+  --background: transparent;
+  justify-content: start;
+  padding-left: 0.3125rem;
+  font-weight: normal;
+}
+
+#key {
+  color: black;
+  font-size: x-large;
+  padding-left: 0.625rem;
+  margin-right: 1rem;
+
+}
+
+.calendar-color {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: border 0.2s ease;
+  flex-shrink: 0;
+}
+
+ion-list#labels-list ion-item,
+ion-list#labels-list ion-item-sliding ion-item {
+  --background: white;
+  color: black;
+  --padding-start: 0.625rem;
+  --padding-end: 0.625rem;
+  display: flex !important;
+  align-items: center !important;
+}
+
+ion-list#labels-list ion-item ion-label {
+  padding-left: 0;
+  line-height: 1.5rem;
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+ion-list#labels-list ion-item.selected {
+  --background: #ffb2ae;
+  --border: 2px solid #FF3E13;
+  --color: white;
+}
+
+ion-list#labels-list ion-item-sliding.selected ion-item {
+  --background: #ffb2ae;
+  --color: white;
+}
+
+ion-list#labels-list ion-item-sliding.selected ion-item ion-label,
+ion-list#labels-list ion-item-sliding.selected ion-item ion-icon {
+  color: white;
+}
+
+#color-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+  padding-top: 0.5rem;
+}
+
+#new-calendar-modal {
+  background-color: transparent;
+}
+
+#new-calendar-modal ion-content {
+  color: black;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+#new-calendar-modal ion-item {
+  --background: transparent;
+  --padding-start: var(--ion-safe-area-left, 16px);
+  --padding-end: var(--ion-safe-area-right, 16px);
+  --inner-padding-end: 8px;
+  width: 100%;
+}
+
+#new-calendar-modal ion-item ion-label {
+  color: var(--ion-color-light);
+  padding-left: 0;
+  margin-left: 0;
+}
+
+#new-calendar-modal ion-input {
+  --color: var(--ion-color-light);
+  --padding-start: 0;
+  --padding-end: 0;
+  --padding-top: 0;
+  --padding-bottom: 0;
+  width: 100%;
+}
+
+ion-col[size="auto"] ion-checkbox {
+  margin-left: auto;
+}
+
+ion-checkbox::part(container) {
+  background-color: #bebebe;
+  border: 2px solid #606060;
+  border-radius: 4px;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+ion-checkbox::part(mark) {
+  color: black;
+}
+
+ion-checkbox.checked::part(mark) {
+  color: #18191c;
+}
+
+#discard-confirmation-modal ion-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+#discard-confirmation-modal ion-text {
+  display: block;
+  margin: 2rem;
+}

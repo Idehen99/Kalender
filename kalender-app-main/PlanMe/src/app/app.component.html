@@ -1,0 +1,196 @@
+<ion-app>
+  <ion-split-pane contentId="main-content">
+    <ion-menu *ngIf="isLoggedIn" contentId="main-content" type="overlay">
+      <ion-header>
+        <ion-menu-toggle auto-hide="false">
+          <ion-button id="profile-btn" color="transparent" (click)="openProfile()">
+            <div class="app-avatar-button">
+              <app-avatar
+                id="profile-avatar"
+                [avatarUrl]="userProfileAvatarUrl"
+                [clickable]="false"
+                [size]="50"
+                (clicked)="openProfile()">
+              </app-avatar>
+            </div>
+          </ion-button>
+        </ion-menu-toggle>
+      </ion-header>
+      <ion-content>
+        <ion-list id="inbox-list">
+          <ng-container *ngFor="let p of appPages">
+            <ion-menu-toggle auto-hide="false">
+              <ion-item
+                routerDirection="root"
+                [routerLink]="[p.url]"
+                lines="none"
+                detail="false"
+                routerLinkActive="selected"
+              >
+                <ion-icon slot="start" [name]="p.icon"></ion-icon>
+                <ion-label>{{ p.title }}</ion-label>
+              </ion-item>
+            </ion-menu-toggle>
+          </ng-container>
+        </ion-list>
+
+        <ion-list id="labels-list">
+          <ion-list-header><h4>Kalender</h4></ion-list-header>
+
+          <ion-item
+            detail="false"
+            lines="none"
+            button
+            (click)="openCalendar(null)"
+            *ngIf="isLoggedIn"
+            [class.selected]="!activeCalendar"
+          >
+            <div
+              slot="start"
+              class="calendar-color"
+              style="background-color: blue;"
+            ></div>
+            <ion-label>Alle</ion-label>
+          </ion-item>
+
+          <ng-container *ngFor="let label of labels">
+            <ion-item-sliding
+              *ngIf="isLoggedIn"
+              [class.selected]="label.name === activeCalendar"
+            >
+              <ion-item
+                lines="none"
+                detail="false"
+                button
+                (click)="openCalendar(label)"
+              >
+                <div
+                  class="calendar-color"
+                  slot="start"
+                  [style.background]="label.color"
+                ></div>
+                <ion-label>{{ label.name }}</ion-label>
+              </ion-item>
+
+              <ion-item-options side="end">
+                <ion-item-option
+                  color="primary"
+                  (click)="openNewOrEditModal(label)"
+                >
+                  <ion-icon
+                    slot="icon-only"
+                    name="create-outline"
+                    color="light"
+                  ></ion-icon>
+                </ion-item-option>
+                <ion-item-option
+                  color="danger"
+                  (click)="confirmDeleteCalendar(label)"
+                >
+                  <ion-icon
+                    slot="icon-only"
+                    name="trash-outline"
+                    color="light"
+                  ></ion-icon>
+                </ion-item-option>
+              </ion-item-options>
+            </ion-item-sliding>
+          </ng-container>
+          <ion-grid class="ion-justify-content-center ion-margin-top ion-align-items-center" >
+            <ion-row class="ion-justify-content-center">
+              <ion-col size="auto">
+                <ion-button color="medium" fill="outline" expand="block"
+                            id="open-new-calendar-modal"
+                            (click)="openNewOrEditModal()"
+                            *ngIf="isLoggedIn">
+                  <ion-icon id="add-calendar-icon" color="medium" name="add-circle-outline"></ion-icon>
+                  <ion-text id="neuen-kalender-erstellen" color="medium">
+                    Neuen Kalender erstellen
+                  </ion-text>
+                </ion-button>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+
+        </ion-list>
+
+
+
+      </ion-content>
+    </ion-menu>
+    <ion-router-outlet id="main-content"></ion-router-outlet>
+  </ion-split-pane>
+</ion-app>
+
+<ion-modal #newCalendarModal *ngIf="isLoggedIn">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>
+          {{ editingCalendar
+          ? 'Kalender bearbeiten'
+          : 'Neuen Kalender erstellen' }}
+        </ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="openDiscardModal()">
+            <ion-icon slot="icon-only" name="close-outline" color="dark"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content class="ion-padding">
+      <ion-item>
+        <ion-label position="stacked">Kalendername</ion-label>
+        <ion-input [(ngModel)]="newCalendarName"></ion-input>
+      </ion-item>
+
+      <ion-item lines="none">
+        <ion-label position="stacked">Farbe</ion-label>
+        <ion-button fill="clear" (click)="colorSelectOpen = !colorSelectOpen">
+          <div
+            class="calendar-color"
+            [style.backgroundColor]="selectedColorHex"
+          ></div>
+        </ion-button>
+      </ion-item>
+
+      <ion-row *ngIf="colorSelectOpen" class="ion-padding-start">
+        <ion-col size="12">
+          <div id="color-grid">
+            <div
+              *ngFor="let option of COLOR_OPTIONS"
+              class="calendar-color"
+              [style.backgroundColor]="option.hex"
+              [ngStyle]="{
+                border:
+                  selectedColorValue === option.value
+                    ? '2px solid #000'
+                    : '1px solid transparent'
+              }"
+              (click)="selectColor(option)"
+            ></div>
+          </div>
+        </ion-col>
+      </ion-row>
+      <ion-row class="ion-margin-vertical ion-padding-vertical">
+        <ion-col>
+          <ion-button
+            id="erstellen-btn"
+            color="undefined"
+            expand="block"
+            (click)="submitCalendar()"
+            [disabled]="!newCalendarName"
+          >
+            {{ editingCalendar ? 'Speichern' : 'Erstellen' }}
+          </ion-button>
+        </ion-col>
+        <ion-col>
+          <ion-button expand="block" color="medium" fill="outline" (click)="openDiscardModal()">
+            Abbrechen
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-content>
+  </ng-template>
+</ion-modal>

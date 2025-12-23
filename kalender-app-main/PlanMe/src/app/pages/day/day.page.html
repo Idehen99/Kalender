@@ -1,0 +1,42 @@
+<ion-header>
+  <app-nav-bar [iconName]="'calendar-outline'"></app-nav-bar>
+  <app-date-navigation [unit]="'day'">
+    <div class="header-content">
+      <div class="day-info title-text" [class.today]="isToday()">
+          <h5>
+            {{ getWeekday() }}, {{ selectedDate.getDate() }}. {{ getMonthYear() }}
+          </h5>
+      </div>
+    </div>
+  </app-date-navigation>
+</ion-header>
+
+<ion-content>
+  <div class="day-container">
+    <div class="time-grid">
+      <div *ngFor="let hour of hours" class="hour-row">
+        <div class="hour-label">{{ formatTime(hour) }}</div>
+        <div class="hour-line"></div>
+      </div>
+    </div>
+
+    <div class="events-container">
+      <div
+        *ngFor="let event of getEventsWithLayout(); let i = index"
+        class="event-block"
+        [ngStyle]="getEventStyles(event)"
+        (click)="onEventClick(i)"
+      >
+        <div class="event-content">
+          <div class="event-title">{{ event.title }}</div>
+          <div class="event-location" *ngIf="event.location">{{ event.location }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>
+
+<app-add-button
+  [selectedDate]="selectedDate"
+  [loadAppointmentsCallback]="loadAppointments"
+></app-add-button>

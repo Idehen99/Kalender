@@ -1,0 +1,48 @@
+<ion-content class="ion-padding">
+  <!-- PlanMe Logo -->
+  <div class="logo-container">
+    <img src="assets/PlanMe.svg" alt="PlanMe Logo" />
+  </div>
+
+  <!-- Registrieren-Titel -->
+  <h2 class="page-title">Registrieren</h2>
+
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+    <label class="input-label">Email</label>
+    <ion-item lines="none">
+      <ion-input #emailInput type="email" formControlName="email"></ion-input>
+    </ion-item>
+    <ion-note color="danger" *ngIf="submitted && f.email.errors">
+      Eine gültige E-Mail ist erforderlich.
+    </ion-note>
+
+    <label class="input-label">Passwort</label>
+    <ion-item lines="none">
+      <ion-input type="password" formControlName="password"></ion-input>
+    </ion-item>
+    <ion-note color="danger" *ngIf="submitted && f.password.errors">
+      Passwort muss mindestens 6 Zeichen enthalten.
+    </ion-note>
+
+    <label class="input-label">Passwort wiederholen</label>
+    <ion-item lines="none">
+      <ion-input type="password" formControlName="confirmPassword"></ion-input>
+    </ion-item>
+    <ion-note color="danger" *ngIf="submitted && registerForm.errors?.['passwordMismatch']">
+      Passwörter stimmen nicht überein.
+    </ion-note>
+
+    <ion-button type="submit" class="register-button">
+      Registrieren
+    </ion-button>
+
+
+    <div class="login-link">
+      <span>Schon einen Account?</span>
+      <a (click)="onLogin()">Jetzt einloggen</a>
+    </div>
+
+
+  </form>
+</ion-content>

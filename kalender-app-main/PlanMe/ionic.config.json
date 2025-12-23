@@ -1,0 +1,7 @@
+{
+  "name": "PlanMe",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

@@ -1,0 +1,71 @@
+<ion-header>
+  <app-nav-bar [iconName]="'calendar-outline'"></app-nav-bar>
+  <app-date-navigation [unit]="'month'">
+    <h4 class="month-label" [class.today]="isCurrentMonth()">
+      {{ monthName }}  {{ year }}
+    </h4>
+  </app-date-navigation>
+</ion-header>
+
+<ion-content id="main-content" [fullscreen]="true">
+  <div class="calendar-wrapper" [class.shrinked]="isBottomSheetOpen">
+    <!-- Kalenderbereich -->
+    <div class="calendar-container">
+      <div class="weekdays">
+        <div>Mo</div>
+        <div>Di</div>
+        <div>Mi</div>
+        <div>Do</div>
+        <div>Fr</div>
+        <div>Sa</div>
+        <div>So</div>
+      </div>
+
+      <div class="days-grid" [ngClass]="'rows-' + rowsInMonth">
+        <!-- Leere Tage am Anfang -->
+        <div *ngFor="let p of paddingStart" class="calendar-day empty-day"></div>
+
+        <!-- Monatstage -->
+        <div *ngFor="let day of monthDays" class="calendar-day" (click)="goToDayView(day)">
+          <div class="day-content" [class.today]="isToday(day)">
+            <span class="day-number">{{ day.getDate() }}</span>
+
+            <div class="events">
+              <ng-container *ngIf="getEventsForDay(day) as events">
+                <ng-container *ngFor="let event of events.slice(0, 3)">
+                  <div class="event-dot" [style.backgroundColor]="event.colour"></div>
+                </ng-container>
+                <div *ngIf="events.length > 3" class="event-more">
+                  +{{ events.length - 3 }}
+                </div>
+              </ng-container>
+            </div>
+          </div>
+        </div>
+
+        <!-- Leere Tage am Ende -->
+        <div *ngFor="let p of paddingEnd" class="calendar-day empty-day"></div>
+
+        <!-- Dynamisch berechnete Linien -->
+        <ng-container *ngFor="let line of getVisibleGridLines()">
+          <div class="grid-line" [ngClass]="'grid-line-' + line"></div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+
+  <div class="floating-bottom-button">
+    <ion-button expand="block" fill="outline" (click)="openBottomSheet()">
+      Anstehende Termine
+    </ion-button>
+  </div>
+
+  <div class="content-scroll-buffer"></div>
+
+</ion-content>
+
+<!-- Footer (Add Button) -->
+<app-add-button
+  [selectedDate]="currentDate"
+  [loadAppointmentsCallback]="refreshData"
+></app-add-button>

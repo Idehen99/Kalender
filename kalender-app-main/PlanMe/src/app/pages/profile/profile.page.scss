@@ -1,0 +1,91 @@
+ion-list {
+  ion-icon {
+    margin-right: 1rem;
+  }
+}
+
+ion-fab-button {
+  margin: 1rem 0 0 1rem;
+  ion-icon {
+    font-size: x-large;
+  }
+}
+
+.profile-header {
+  @media (min-width: 768px) {
+    height: 200px; /* Auf größeren Bildschirmen ist der Bereich größer */
+    width: 200px;
+  }
+  @media (max-width: 767px) {
+    height: 100px; /* Auf kleineren Bildschirmen ist der Bereich kleiner */
+    width: 100px;
+  }
+}
+
+:host .avatar_wrapper {
+  height: 100%; /* Passt sich an den Parent an */
+  width: 100%; /* Passt sich an den Parent an */
+  aspect-ratio: 1;
+}
+
+.hallo-label {
+  font-size: x-large;
+}
+
+.edit-label {
+  font-size: x-large;
+  margin-left: 0.5rem;
+}
+
+/* Media query for smaller screens */
+@media (max-width: 767px) {
+  .hallo-label {
+    font-size: large; /* Adjust to your desired smaller size */
+  }
+
+  .edit-label {
+    font-size: large; /* Adjust to your desired smaller size */
+  }
+
+  ion-fab-button {
+    height: 30px;
+    width: 30px;
+    margin: 1.5rem 0 0 1.5rem;
+    ion-icon {
+      font-size: large;
+    }
+  }
+}
+
+ion-input {
+  color: #797979;
+}
+
+.profile-row {
+  flex-wrap: nowrap; /* Verhindert, dass Spalten umbrechen */
+}
+
+.info-col {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  word-break: break-word;
+  min-width: 0; /* Verhindert, dass das flex child sich unendlich ausdehnt */
+}
+
+.avatar-col {
+  flex: 0 0 auto; /* Verhindert, dass die Avatarspalte wächst */
+}
+
+ion-list {
+  padding-top: 2rem;
+}
+
+hr {
+  height:1.1px;
+  color: lightgray;
+  background-color:lightgray;
+}
+
+#aktualisierenBtn {
+  padding-top: 3rem;
+}

@@ -1,0 +1,116 @@
+ion-header {
+  .year-label {
+    &.today {
+      color: #ff6b47;
+    }
+  }
+}
+
+.year-nav-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 10px;
+  background-color: white;
+
+
+  ion-button {
+    font-size: 1.2rem;
+    color: #4B4B4B;
+    --padding-top: 5px;
+    --padding-bottom: 5px;
+  }
+
+  .year-text h1 {
+    margin: 0 10px;
+    font-size: 1.5rem;
+    color: #f44336;
+    line-height: 1;
+  }
+}
+
+ion-content {
+  --background: #ffffff;
+}
+
+.year {
+  color: #f44336;
+  font-size: 24px;
+  margin: 20px 0 10px 10px;
+}
+
+.month-row {
+  display: flex;
+  gap: 12px;
+  padding: 0 12px;
+  margin-bottom: 16px;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+}
+
+.month-box {
+  flex: 1 1 0;
+  max-width: calc((100% - 24px) / 3);
+  aspect-ratio: 1 / 1.1;
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 4px;
+  box-sizing: border-box;
+  color: black;
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(9px, 1.4vw, 15px);
+  transition: transform 0.2s ease;
+}
+
+.month-box h2 {
+  margin: 6px 0 4px;
+  font-size: clamp(11px, 1.8vw, 18px);
+  font-weight: bold;
+  color: #f44336;
+  text-align: center;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.month-box .weekdays,
+.month-box .days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  font-size: clamp(8px, 1.1vw, 13px);
+  gap: 2px;
+  justify-items: center;
+  margin-top: 4px;
+}
+
+.month-box .weekdays {
+  font-weight: 600;
+}
+
+.month-box .day {
+  width: 100%;
+  text-align: center;
+  padding: 1px 0;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.month-box .day.today {
+  background-color: #f44336;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  width: clamp(14px, 3vw, 22px);
+  height: clamp(14px, 3vw, 22px);
+  font-size: clamp(9px, 1.1vw, 13px);
+  line-height: 1;
+}
+
+.current-month {
+  color: #f44336;
+}

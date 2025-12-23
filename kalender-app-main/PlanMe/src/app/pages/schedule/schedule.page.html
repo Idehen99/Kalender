@@ -1,0 +1,74 @@
+<ion-header>
+  <ion-toolbar class="custom-toolbar">
+    <ion-menu-button slot="start" color="dark"></ion-menu-button>
+
+    <div slot="end" class="right-buttons">
+      <app-search-button></app-search-button>
+      <ion-button id="today-btn" fill="outline" color="undefined" size="small" (click)="scrollToPageTop()">
+        {{ date.getDate() }}
+      </ion-button>
+    </div>
+  </ion-toolbar>
+
+  <ion-toolbar>
+    <ion-title *ngIf="appointments.length > 0">Termine Demnächst</ion-title>
+    <ion-title *ngIf="appointments.length === 0">Keine Termine für diesen Monat</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list *ngIf="appointments.length > 0">
+    <ion-item-sliding *ngFor="let appt of appointments" #slidingItem>
+      <ion-item (click)="openSlidingItem(slidingItem)">
+        <ion-grid>
+          <ion-row class="ion-align-items-center">
+            <ion-col size="auto" class="circle-col">
+              <p class="color-circle" [style.background-color]="appt.colour"></p>
+            </ion-col>
+            <ion-col class="schedule-title-col"> <span class="schedule-title">{{ appt.title }}</span>
+            </ion-col>
+            <ion-col size="auto" class="right-aligned-info"> <ion-grid class="ion-no-padding"> <ion-row class="ion-justify-content-end ion-no-margin ion-no-padding">
+              <ion-col size="auto">
+                <ng-container *ngIf="appt.all_day || isSameDay(appt.date, appt.end_date); else multiDay">
+                      <span class="schedule-date" [class.today-date]="isToday(appt)">
+                        {{ appt.date | date:'dd. MMMM' }}
+                      </span>
+                </ng-container>
+                <ng-template #multiDay>
+                      <span class="schedule-date" [class.today-date]="isToday(appt)">
+                        {{ appt.date | date:'dd. MMMM' }} - {{ appt.end_date | date:'dd. MMMM' }}
+                      </span>
+                </ng-template>
+              </ion-col>
+            </ion-row>
+              <ion-row class="ion-justify-content-end ion-no-margin ion-no-padding">
+                <ion-col size="auto">
+                    <span class="schedule-time" *ngIf="!appt.all_day">
+                      {{ appt.date | date:'HH:mm' }} – {{ appt.end_date | date:'HH:mm' }}
+                    </span>
+                  <span class="schedule-time" *ngIf="appt.all_day">Ganztägig</span>
+                </ion-col>
+              </ion-row>
+            </ion-grid>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </ion-item>
+
+      <ion-item-options slot="end">
+        <ion-item-option color="primary" (click)="addAppointment(appt, appt.date)">
+          <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+        </ion-item-option>
+        <ion-item-option color="danger" (click)="deleteAppointment(appt)">
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
+</ion-content>
+
+<ion-fab id="add-btn" slot="fixed" vertical="bottom" horizontal="end">
+  <ion-fab-button color="undefined" (click)="addAppointment()">
+    <ion-icon name="add-outline"></ion-icon>
+  </ion-fab-button>
+</ion-fab>

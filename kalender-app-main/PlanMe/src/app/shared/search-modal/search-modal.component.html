@@ -1,0 +1,161 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title color="dark">Termin suchen</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cancel()">
+        <ion-icon color="medium" name="close-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-grid class="ion-justify-content-between ion-align-items-center ion-padding-end ion-margin-end">
+      <ion-row class="ion-align-items-center">
+        <ion-col size="11">
+          <ion-searchbar
+            (ionInput)="filterGoat()"
+            [(ngModel)]="searchTerm"
+            placeholder="Suche"
+          ></ion-searchbar>
+        </ion-col>
+        <ion-col size="1">
+          <ion-button size="small" (click)="toggleFilterOptions()" color="medium">
+            <ion-icon name="filter-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-toolbar>
+
+  <ion-toolbar class="filter-options">
+    <ion-item-group>
+      <h5 color="dark" class="ion-margin-start">
+        Termine filtern
+      </h5>
+      <div>
+        <ion-item>
+          <ion-grid>
+            <ion-row>
+              <ion-col>
+                <ion-select (ionChange)="calendarFilter = $event.detail.value; filterGoat()" [value]="calendarFilter"
+                            color="medium">
+                  <ion-select-option value="">Alle Kalender</ion-select-option>
+                  <ion-select-option *ngFor="let cal of calendars" [value]="cal.id.toString()">
+                    {{ cal.name }}
+                  </ion-select-option>
+                </ion-select>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-item>
+
+        <ion-item>
+          <ion-grid>
+            <ion-row class="ion-align-items-center ion-justify-content-between">
+              <ion-col size="auto">
+                <ion-label>Zeitraum von</ion-label>
+              </ion-col>
+              <ion-col size="auto">
+                <ion-datetime-button color="dark" datetime="dateFromModal"></ion-datetime-button>
+                <ion-modal [keepContentsMounted]="true">
+                  <ng-template>
+                    <ion-datetime (ionChange)="filterGoat()"
+                                  [(ngModel)]="dateFromFilter"
+                                  color="danger"
+                                  id="dateFromModal"
+                                  presentation="date"
+                    >
+                    </ion-datetime>
+                  </ng-template>
+                </ion-modal>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-item>
+
+        <ion-item>
+          <ion-grid>
+            <ion-row class="ion-align-items-center ion-justify-content-between">
+              <ion-col size="auto">
+                <ion-label>Zeitraum bis</ion-label>
+              </ion-col>
+              <ion-col size="auto">
+                <ion-datetime-button color="dark" datetime="dateToModal"></ion-datetime-button>
+                <ion-modal [keepContentsMounted]="true">
+                  <ng-template>
+                    <ion-datetime (ionChange)="filterGoat()"
+                                  [(ngModel)]="dateToFilter"
+                                  [min]="dateFromFilter"
+                                  color="danger"
+                                  id="dateToModal"
+                                  presentation="date"
+                    >
+                    </ion-datetime>
+                  </ng-template>
+                </ion-modal>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-item>
+      </div>
+    </ion-item-group>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <ion-list *ngIf="appointments.length > 0">
+    <ion-item-sliding #slidingItem *ngFor="let appt of appointments">
+      <ion-item (click)="openSlidingItem(slidingItem)">
+        <ion-grid>
+          <ion-row class="ion-align-items-center">
+            <ion-col class="circle-col" size="auto">
+              <p [style.background-color]="appt.colour" class="color-circle"></p>
+            </ion-col>
+            <ion-col class="title-col"> <span class="schedule-title">{{ appt.title }}</span>
+            </ion-col>
+            <ion-col size="auto"> <ion-grid>
+              <ion-row class="ion-justify-content-end ion-align-items-center ion-no-margin ion-no-padding">
+                <ion-col class="schedule-date-col" size="auto">
+                  <ng-container *ngIf="appt.all_day || isSameDay(appt.date, appt.end_date); else multiDay">
+                      <span [class.today-date]="isToday(appt)" class="schedule-date">
+                        {{ appt.date | date:'dd. MMMM' }}
+                      </span>
+                  </ng-container>
+                  <ng-template #multiDay>
+                      <span [class.today-date]="isToday(appt)" class="schedule-date">
+                        {{ appt.date | date:'dd. MMMM' }} - {{ appt.end_date | date:'dd. MMMM' }}
+                      </span>
+                  </ng-template>
+                </ion-col>
+              </ion-row>
+              <ion-row class="ion-justify-content-end ion-align-items-center ion-no-margin ion-no-padding">
+                <ion-col size="auto">
+                    <span *ngIf="!appt.all_day" class="schedule-time">
+                      {{ appt.date | date:'HH:mm' }} – {{ appt.end_date | date:'HH:mm' }}
+                    </span>
+                  <span *ngIf="appt.all_day" class="schedule-time">Ganztägig</span>
+                </ion-col>
+              </ion-row>
+            </ion-grid>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </ion-item>
+
+      <ion-item-options slot="end">
+        <ion-item-option (click)="addAppointment(appt, appt.date)" color="primary">
+          <ion-icon name="create-outline" slot="icon-only"></ion-icon>
+        </ion-item-option>
+        <ion-item-option (click)="deleteAppointment(appt)" color="danger">
+          <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
+
+  <ion-item>
+    <ion-text *ngIf="appointments.length === 0" color="medium">
+      Keine Termine gefunden.
+    </ion-text>
+  </ion-item>
+</ion-content>
